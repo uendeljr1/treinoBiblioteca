@@ -1,5 +1,5 @@
 package org.treino.biblioteca.dto;
 
-public record AutorRequesDTO(
+public record AutorRequestDTO(
         String nome) {
 }
