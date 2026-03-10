@@ -29,6 +29,11 @@ public class AutorController {
         return ResponseEntity.ok(service.findById(id));
     }
 
+    @GetMapping("/buscar")
+    public ResponseEntity<List<AutorResponseDTO>> findByNome(@RequestParam String nome){
+        return ResponseEntity.ok(service.findByNome(nome));
+    }
+
     @PostMapping
     public ResponseEntity<AutorResponseDTO> create(@Valid @RequestBody AutorRequestDTO dto){
         AutorResponseDTO autor = service.create(dto);
@@ -41,5 +46,6 @@ public class AutorController {
 
         return ResponseEntity.noContent().build();
     }
+
 
 }

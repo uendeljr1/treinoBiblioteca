@@ -37,4 +37,11 @@ public class AutorService {
         if (!repository.existsById(id)){throw new RuntimeException("Autor não encontrado com id: " + id);}
         repository.deleteById(id);
     }
+
+    public List<AutorResponseDTO> findByNome(String nome){
+
+        List<Autor> autores = repository.findByNomeContainingIgnoreCase(nome);
+
+        return autores.stream().map(AutorMapper::toDto).toList();
+    }
 }
